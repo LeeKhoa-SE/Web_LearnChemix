@@ -1,0 +1,34 @@
+# Dependencies & build outputs
+node_modules/
+.pnpm-store/
+dist/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Database dumps & uploads
+*.dump
+*.sql.gz
+uploads/
+
+# Test & debug artifacts
+playwright-report/
+test-results/
+.turbo/
+*.log
+.DS_Store
+Thumbs.db
+
+# AI Agent configuration
+.agents/
+AGENTS.md
+README.md
+
+# Documentation & notes
+docs/

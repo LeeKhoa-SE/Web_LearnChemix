@@ -1,0 +1,10 @@
+// Nền móng Prisma 7 cho LearnChemix.
+// Các bảng nghiệp vụ GĐ1 (29 bảng) sẽ được thêm từ lát cắt 1.1 theo docs/architecture/learnchemix_database_design.md.
+
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}

@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "feat/**", "fix/**", "chore/**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    name: Lint, Typecheck, Test & Build
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: learnchemix
+          POSTGRES_PASSWORD: learnchemix_ci
+          POSTGRES_DB: learnchemix_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U learnchemix -d learnchemix_ci"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=10
+
+    env:
+      NODE_ENV: test
+      APP_TIMEZONE: Asia/Ho_Chi_Minh
+      API_PORT: 4000
+      CORS_ORIGINS: http://localhost:3000
+      SWAGGER_ENABLED: "false"
+      DATABASE_URL: postgresql://learnchemix:learnchemix_ci@localhost:5432/learnchemix_ci?schema=public
+      REDIS_URL: redis://localhost:6379
+      NEXT_PUBLIC_API_URL: http://localhost:4000/api
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma Client
+        run: pnpm db:generate
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      # Từ lát 1.1 bổ sung bước chạy migration trên DB trống:
+      # - name: Migrate empty DB
+      #   run: pnpm --filter @learnchemix/api exec prisma migrate deploy
+
+      - name: Run unit & integration tests
+        run: pnpm test
+
+      - name: Build all apps & packages
+        run: pnpm build
+
+      - name: Check no tracked env secrets
+        run: |
+          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example$'; then
+            echo "Lỗi: Phát hiện file .env bị commit!"
+            exit 1
+          fi
+
+      - name: Dependency vulnerability audit
+        run: pnpm audit --audit-level=high

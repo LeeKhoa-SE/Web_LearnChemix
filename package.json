@@ -1,0 +1,27 @@
+{
+  "name": "learnchemix-monorepo",
+  "private": true,
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "predev": "pnpm --filter @learnchemix/api-contracts --filter @learnchemix/shared-validation build",
+    "dev": "concurrently --names api,web \"pnpm --filter @learnchemix/api dev\" \"pnpm --filter @learnchemix/web dev\"",
+    "dev:worker": "pnpm --filter @learnchemix/worker dev",
+    "build": "pnpm -r --if-present build",
+    "lint": "pnpm -r --if-present lint",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "test:e2e": "pnpm --filter @learnchemix/web test:e2e",
+    "db:generate": "pnpm --filter @learnchemix/api db:generate",
+    "db:migrate": "pnpm --filter @learnchemix/api db:migrate",
+    "db:seed": "pnpm --filter @learnchemix/api db:seed"
+  },
+  "devDependencies": {
+    "concurrently": "10.1.0",
+    "eslint": "9.39.5",
+    "typescript": "5.9.3"
+  }
+}
