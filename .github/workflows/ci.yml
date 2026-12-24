@@ -7,6 +7,37 @@ on:
     branches: ["main"]
 
 jobs:
+  staging-web:
+    name: Cloudflare web package (dry run)
+    if: github.ref == 'refs/heads/chore/staging-check'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      WRANGLER_SEND_METRICS: "false"
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_API_URL: https://api.staging.invalid/api
+      NEXT_PUBLIC_APP_URL: https://web.staging.invalid
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26.13.0"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Package web without deployment
+        run: |
+          set -eo pipefail
+          pnpm staging:check 2>&1 | tee "$RUNNER_TEMP/web-package.log" || {
+            grep -iE 'error|unsupported|not supported|not found|failed' "$RUNNER_TEMP/web-package.log" |
+              sed 's/^/::error::/' | cut -c1-240 | sed -n '1,6p'
+            exit 1
+          }
+          test -s apps/web/.open-next/worker.js
+          grep -F 'Total Upload:' "$RUNNER_TEMP/web-package.log" | sed 's/^/::notice::/'
+
   restore-drill:
     name: PostgreSQL restore rehearsal
     runs-on: ubuntu-latest

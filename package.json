@@ -10,6 +10,7 @@
     "predev": "pnpm --filter @learnchemix/api-contracts --filter @learnchemix/shared-validation build",
     "dev": "concurrently --names api,web \"pnpm --filter @learnchemix/api dev\" \"pnpm --filter @learnchemix/web dev\"",
     "dev:worker": "pnpm --filter @learnchemix/worker dev",
+    "staging:check": "pnpm --filter @learnchemix/api-contracts --filter @learnchemix/shared-validation run build && pnpm --filter @learnchemix/web cf:check",
     "build": "pnpm -r --if-present build",
     "lint": "pnpm -r --if-present lint",
     "typecheck": "pnpm -r --if-present typecheck",

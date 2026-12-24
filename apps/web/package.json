@@ -3,6 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
+    "cf:check": "opennextjs-cloudflare build && wrangler deploy --dry-run",
     "build": "node scripts/run-next.mjs build",
     "dev": "node scripts/run-next.mjs dev -p 3000",
     "start": "node scripts/run-next.mjs start -p 3000",
@@ -36,6 +37,7 @@
   "devDependencies": {
     "@learnchemix/eslint-config": "workspace:*",
     "@learnchemix/tsconfig": "workspace:*",
+    "@opennextjs/cloudflare": "1.21.2",
     "@playwright/test": "1.66.0",
     "@tailwindcss/postcss": "4.3.5",
     "@testing-library/jest-dom": "8.0.0",
@@ -49,6 +51,7 @@
     "jsdom": "31.3.0",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "wrangler": "4.160.1"
   }
 }
