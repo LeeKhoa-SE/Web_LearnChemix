@@ -97,7 +97,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "26.13.0"
           cache: "pnpm"
 
       - name: Install dependencies (frozen lockfile)
@@ -148,9 +148,10 @@ jobs:
         run: |
           set -eo pipefail
           pnpm --workspace-concurrency=1 -r --if-present test 2>&1 | tee "$RUNNER_TEMP/tests.log" || {
-            grep -E 'FAIL |Error:|Expected:|Received:|Cannot find module|failed to load|Failed to resolve|× ' "$RUNNER_TEMP/tests.log" |
+            grep -A 18 -m 1 -E 'FAIL |Error:|failed to load|Failed to resolve|× ' "$RUNNER_TEMP/tests.log" |
+              grep -vEi 'password|secret|token|authorization|cookie|postgres(ql)?://|apikey' |
               sed -E 's/[^[:print:]]//g; s/%/%25/g; s/^/::error::/' |
-              cut -c1-300 | sed -n '1,8p'
+              cut -c1-300 | sed -n '1,15p'
             exit 1
           }
 
