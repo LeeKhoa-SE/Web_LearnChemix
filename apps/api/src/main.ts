@@ -5,6 +5,7 @@ import { Logger } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 import { AppModule } from "./app.module";
 import { configureApiApp } from "./app.setup";
+import { RedisIoAdapter } from "./groups-realtime/redis-io.adapter";
 
 function loadMonorepoEnv(): void {
   const candidates = [
@@ -23,10 +24,14 @@ async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
   const env = configureApiApp(app);
 
+  const redisIoAdapter = new RedisIoAdapter(app, env);
+  await redisIoAdapter.connectToRedis();
+  app.useWebSocketAdapter(redisIoAdapter);
+
   await app.listen(env.port);
   const logger = new Logger("Bootstrap");
   logger.log(
-    `LearnChemix API đang chạy tại http://localhost:${env.port}/api (${env.nodeEnv})`,
+    `LearnChemix API + Socket.IO (Redis Adapter) đang chạy tại http://localhost:${env.port}/api (${env.nodeEnv})`,
   );
 }
 

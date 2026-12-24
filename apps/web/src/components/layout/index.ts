@@ -11,7 +11,11 @@ export {
   type AdminSidebarProps,
   type AdminTopbarProps,
 } from "./admin-shell";
-export { CompactFooter, FullFooter } from "./footer";
+export {
+  AppPortalNavbar,
+  type AppPortalNavbarProps,
+} from "./app-portal-navbar";
+export { CompactFooter, FullFooter, type FullFooterProps } from "./footer";
 export {
   PortalNavbar,
   type PortalMode,

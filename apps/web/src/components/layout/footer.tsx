@@ -1,29 +1,41 @@
 import * as React from "react";
 import Link from "next/link";
-import { Beaker, ShieldCheck } from "lucide-react";
+import { LearnChemixBrand } from "./brand-logo";
 
 export function CompactFooter() {
   return (
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
       <div className="mx-auto flex min-h-[64px] w-full max-w-[1200px] flex-col items-start justify-between gap-3 px-4 py-4 text-xs text-[var(--text-soft)] sm:flex-row sm:items-center sm:px-6 lg:px-8">
         <p className="font-semibold text-[var(--text-ink)]">
-          © 2026 LearnChemix · Hóa học THCS &amp; THPT (Lớp 8–12)
+          © 2026 LearnChemix · Nền tảng học Hóa học THCS &amp; THPT (Lớp 8–12)
         </p>
         <div className="flex flex-wrap items-center gap-4">
           <Link
-            href="/design-system"
+            href="/"
             className="font-semibold hover:text-[var(--brand-periwinkle)]"
           >
-            Design System
+            Trang giới thiệu
           </Link>
           <Link
-            href="/design-system#states"
+            href="/help"
+            className="font-semibold hover:text-[var(--brand-periwinkle)]"
+          >
+            Trung tâm trợ giúp
+          </Link>
+          <Link
+            href="/privacy"
+            className="font-semibold hover:text-[var(--brand-periwinkle)]"
+          >
+            Chính sách quyền riêng tư
+          </Link>
+          <Link
+            href="/privacy#minors"
             className="font-semibold hover:text-[var(--brand-periwinkle)]"
           >
             An toàn học sinh
           </Link>
           <Link
-            href="/design-system#safe-ad"
+            href="/privacy#ads"
             className="font-semibold hover:text-[var(--brand-periwinkle)]"
           >
             Chính sách quảng cáo
@@ -34,69 +46,144 @@ export function CompactFooter() {
   );
 }
 
-export function FullFooter() {
+export interface FullFooterProps {
+  systemStatus?: "ok" | "error";
+  systemTimezone?: string;
+}
+
+export function FullFooter({
+  systemStatus,
+  systemTimezone = "Asia/Ho_Chi_Minh",
+}: FullFooterProps) {
   return (
-    <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-      <div className="mx-auto w-full max-w-[1200px] px-4 py-10 sm:px-6 lg:px-8">
+    <footer className="bg-[var(--text-ink)] text-white">
+      <div className="mx-auto w-full max-w-[1200px] px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3">
-            <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--tint-periwinkle)] text-[var(--brand-periwinkle)]">
-                <Beaker className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <span className="text-base font-extrabold text-[var(--text-ink)]">
-                LearnChemix Web
-              </span>
-            </div>
-            <p className="text-sm leading-relaxed text-[var(--text-soft)]">
-              Nền tảng học Hóa học lớp 8–12 chuẩn chương trình GDPT 2018 với lý
-              thuyết trực quan, thí nghiệm 2D an toàn và trò chơi mô phỏng.
+            <Link href="/" aria-label="LearnChemix — Trang chủ">
+              <LearnChemixBrand variant="dark" size="md" />
+            </Link>
+            <p className="text-sm leading-relaxed text-white/75">
+              Nền tảng học Hóa học trực tuyến dành cho học sinh lớp 8–12 với lý
+              thuyết chuẩn GDPT 2018, thí nghiệm 2D an toàn, trò chơi mô phỏng
+              và Trợ lý AI có kiểm soát.
             </p>
           </div>
 
           <div className="space-y-2.5">
-            <h3 className="text-sm font-extrabold text-[var(--text-ink)]">
-              Học tập (Lớp 8–12)
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-white/90">
+              Học tập
             </h3>
-            <ul className="space-y-2 text-sm text-[var(--text-soft)]">
-              <li>Thư viện bài học &amp; Video YouTube</li>
-              <li>Thí nghiệm mô phỏng 2D an toàn</li>
-              <li>Trò chơi kéo-thả &amp; Bộ Quiz</li>
-              <li>Bảng xếp hạng &amp; Nhóm học tập</li>
+            <ul className="space-y-2 text-sm text-white/75">
+              <li>
+                <Link href="/lessons" className="hover:text-white">
+                  Thư viện bài học Lớp 8–12
+                </Link>
+              </li>
+              <li>
+                <Link href="/experiments" className="hover:text-white">
+                  Thí nghiệm 2D &amp; Video thực tế
+                </Link>
+              </li>
+              <li>
+                <Link href="/games" className="hover:text-white">
+                  Trò chơi mô phỏng ôn bài
+                </Link>
+              </li>
+              <li>
+                <Link href="/leaderboard" className="hover:text-white">
+                  Bảng xếp hạng toàn server
+                </Link>
+              </li>
+              <li>
+                <Link href="/ai-tutor" className="hover:text-white">
+                  Trợ lý Hóa học AI
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div className="space-y-2.5">
-            <h3 className="text-sm font-extrabold text-[var(--text-ink)]">
-              Giáo viên &amp; Gói học
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-white/90">
+              Hỗ trợ &amp; Pháp lý
             </h3>
-            <ul className="space-y-2 text-sm text-[var(--text-soft)]">
-              <li>Không gian Giáo viên đã xác minh</li>
-              <li>Học sinh Premium (49.000đ/tháng)</li>
-              <li>Giáo viên Pro (79.000đ/tháng)</li>
-              <li>Tiết kiệm 10% khi đăng ký theo năm</li>
+            <ul className="space-y-2 text-sm text-white/75">
+              <li>
+                <Link href="/help" className="hover:text-white">
+                  Trung tâm trợ giúp
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="hover:text-white">
+                  Chính sách quyền riêng tư
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy#terms" className="hover:text-white">
+                  Điều khoản sử dụng
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy#minors" className="hover:text-white">
+                  An toàn học sinh &amp; Phụ huynh
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy#ads" className="hover:text-white">
+                  Tiêu chuẩn quảng cáo an toàn
+                </Link>
+              </li>
             </ul>
           </div>
 
-          <div className="space-y-2.5 rounded-2xl border border-[var(--border-warm)] bg-[var(--tint-mint)]/45 p-4">
-            <div className="flex items-center gap-2 text-sm font-extrabold text-[var(--text-ink)]">
-              <ShieldCheck
-                className="h-4 w-4 text-[var(--state-leaf)]"
-                aria-hidden="true"
-              />
-              Cam kết an toàn học sinh
-            </div>
-            <p className="text-xs leading-relaxed text-[var(--text-soft)]">
-              Thu thập dữ liệu tối thiểu, không quảng cáo trong giờ học/chơi/thi,
-              khóa cứng Trợ lý AI khi đang làm bài và yêu cầu xác nhận phụ huynh
-              với giao dịch của học sinh dưới 16 tuổi.
-            </p>
+          <div className="space-y-2.5">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-white/90">
+              Vận hành &amp; Liên hệ
+            </h3>
+            <ul className="space-y-2 text-sm text-white/75">
+              <li>
+                <Link href="/help#contact-form" className="hover:text-white">
+                  Gửi yêu cầu hỗ trợ qua Email
+                </Link>
+              </li>
+              <li>
+                <Link href="/account#privacy" className="hover:text-white">
+                  Xuất &amp; Xóa dữ liệu cá nhân
+                </Link>
+              </li>
+              <li>
+                <span>Tổng đài Bảo vệ Trẻ em: 111 (24/7)</span>
+              </li>
+              {systemStatus ? (
+                <li className="pt-1">
+                  <span
+                    className={
+                      systemStatus === "ok"
+                        ? "inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-2.5 py-1 text-xs font-bold text-emerald-200"
+                        : "inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 px-2.5 py-1 text-xs font-bold text-amber-200"
+                    }
+                  >
+                    <span
+                      className={
+                        systemStatus === "ok"
+                          ? "h-2 w-2 rounded-full bg-emerald-400"
+                          : "h-2 w-2 rounded-full bg-amber-400"
+                      }
+                      aria-hidden="true"
+                    />
+                    {systemStatus === "ok"
+                      ? "Trạng thái hệ thống: Đang hoạt động"
+                      : "Trạng thái hệ thống: Chưa kết nối"}
+                  </span>
+                </li>
+              ) : null}
+            </ul>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-[var(--border-subtle)] pt-5 text-xs text-[var(--text-soft)] sm:flex-row sm:items-center">
-          <p>© 2026 LearnChemix · Múi giờ chuẩn Asia/Ho_Chi_Minh.</p>
-          <p>Danh pháp Hóa học tuân thủ Chương trình GDPT 2018.</p>
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-5 text-xs text-white/65 sm:flex-row sm:items-center">
+          <p>© 2026 LearnChemix · Múi giờ chuẩn {systemTimezone}.</p>
+          <p>Tiếng Việt · Chương trình GDPT 2018 (THCS &amp; THPT · Lớp 8–12).</p>
         </div>
       </div>
     </footer>

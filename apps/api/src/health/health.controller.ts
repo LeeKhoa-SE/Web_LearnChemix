@@ -1,6 +1,7 @@
 import { Controller, Get } from "@nestjs/common";
 import { ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
 import type { HealthStatusData } from "@learnchemix/api-contracts";
+import { Public } from "../common/decorators/public.decorator";
 import { EnvService } from "../config/env.module";
 
 @ApiTags("health")
@@ -8,6 +9,7 @@ import { EnvService } from "../config/env.module";
 export class HealthController {
   constructor(private readonly env: EnvService) {}
 
+  @Public()
   @Get()
   @ApiOperation({ summary: "Kiểm tra trạng thái hoạt động của API LearnChemix" })
   @ApiOkResponse({

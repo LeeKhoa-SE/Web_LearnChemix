@@ -7,6 +7,8 @@ export interface ProgressBarProps extends React.HTMLAttributes<HTMLDivElement> {
   label?: string;
   tone?: "periwinkle" | "mint" | "coral" | "sun";
   showValue?: boolean;
+  /** Hiển thị thanh mảnh cùng hàng với phần trăm bên phải giống thẻ Figma W02 / W07 */
+  inlineValue?: boolean;
 }
 
 const TONE_CLASSES: Record<NonNullable<ProgressBarProps["tone"]>, string> = {
@@ -20,14 +22,43 @@ export function ProgressBar({
   value,
   max = 100,
   label,
-  tone = "periwinkle",
+  tone = "mint",
   showValue = false,
+  inlineValue = false,
   className,
   ...props
 }: ProgressBarProps) {
   const safeMax = max > 0 ? max : 100;
   const clamped = Math.min(Math.max(value, 0), safeMax);
   const percent = Math.round((clamped / safeMax) * 100);
+
+  if (inlineValue) {
+    return (
+      <div className={cn("flex items-center gap-3", className)} {...props}>
+        <div
+          role="progressbar"
+          aria-label={label ?? "Tiến độ"}
+          aria-valuenow={clamped}
+          aria-valuemin={0}
+          aria-valuemax={safeMax}
+          className="h-1.5 w-full flex-1 overflow-hidden rounded-full bg-[#EFEAE1]"
+        >
+          <div
+            className={cn(
+              "h-full rounded-full transition-all duration-300",
+              TONE_CLASSES[tone],
+            )}
+            style={{ width: `${percent}%` }}
+          />
+        </div>
+        {showValue ? (
+          <span className="shrink-0 text-xs font-bold text-[var(--text-ink)]">
+            {percent}%
+          </span>
+        ) : null}
+      </div>
+    );
+  }
 
   return (
     <div className={cn("flex flex-col gap-1.5", className)} {...props}>
@@ -39,7 +70,7 @@ export function ProgressBar({
             <span />
           )}
           {showValue ? (
-            <span className="text-[var(--text-soft)]">{percent}%</span>
+            <span className="font-bold text-[var(--text-ink)]">{percent}%</span>
           ) : null}
         </div>
       ) : null}
@@ -49,7 +80,7 @@ export function ProgressBar({
         aria-valuenow={clamped}
         aria-valuemin={0}
         aria-valuemax={safeMax}
-        className="h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-canvas)]"
+        className="h-1.5 w-full overflow-hidden rounded-full bg-[#EFEAE1]"
       >
         <div
           className={cn(

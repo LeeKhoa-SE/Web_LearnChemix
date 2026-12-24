@@ -12,13 +12,27 @@ export {
   type CardProps,
 } from "./components/card";
 export {
+  ChemFormula,
+  type ChemFormulaProps,
+} from "./components/chem-formula";
+export {
   DataTable,
   type DataTableColumn,
   type DataTableProps,
 } from "./components/data-table";
+export {
+  Experiment2DCanvas,
+  type Experiment2DCanvasProps,
+  type Experiment2DVisualState,
+} from "./components/experiment-2d-canvas";
 export { Drawer, type DrawerProps } from "./components/drawer";
 export { FormField, type FormFieldProps } from "./components/form-field";
 export { Input, type InputProps } from "./components/input";
+export {
+  MoleculeGlyph,
+  type MoleculeGlyphProps,
+  type MoleculeVariant,
+} from "./components/molecule-glyph";
 export {
   ProgressBar,
   type ProgressBarProps,

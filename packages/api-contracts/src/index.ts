@@ -1,3 +1,17 @@
+export * from "./ads-analytics";
+export * from "./ai-tutor";
+export * from "./auth";
+export * from "./experiments";
+export * from "./games";
+export * from "./groups-realtime";
+export * from "./groups-teachers";
+export * from "./leaderboard";
+export * from "./lessons";
+export * from "./monetization";
+export * from "./public-support-account";
+export * from "./quizzes";
+export * from "./support-moderation";
+
 export type ApiErrorCode =
   | "UNAUTHENTICATED"
   | "FORBIDDEN"

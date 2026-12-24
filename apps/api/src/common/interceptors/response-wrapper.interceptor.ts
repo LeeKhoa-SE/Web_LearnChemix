@@ -22,7 +22,10 @@ export class ResponseWrapperInterceptor implements NestInterceptor {
   intercept(
     context: ExecutionContext,
     next: CallHandler,
-  ): Observable<ApiSuccessResponse<unknown>> {
+  ): Observable<unknown> {
+    if (context.getType() !== "http") {
+      return next.handle();
+    }
     const request = context.switchToHttp().getRequest<RequestWithId>();
 
     return next.handle().pipe(

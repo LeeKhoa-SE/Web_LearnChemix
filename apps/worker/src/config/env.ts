@@ -25,6 +25,30 @@ export class WorkerEnvService {
   get redisUrl(): string {
     return this.env.REDIS_URL;
   }
+
+  get s3Endpoint(): string {
+    if (this.env.S3_ENDPOINT_URL) {
+      return this.env.S3_ENDPOINT_URL;
+    }
+    const protocol = this.env.MINIO_USE_SSL ? "https" : "http";
+    return `${protocol}://${this.env.MINIO_ENDPOINT}:${this.env.MINIO_PORT}`;
+  }
+
+  get s3Region(): string {
+    return this.env.S3_REGION;
+  }
+
+  get s3AccessKey(): string {
+    return this.env.MINIO_ACCESS_KEY;
+  }
+
+  get s3SecretKey(): string {
+    return this.env.MINIO_SECRET_KEY;
+  }
+
+  get s3Bucket(): string {
+    return this.env.MINIO_BUCKET;
+  }
 }
 
 export function buildBullConnectionOptions(redisUrl: string): ConnectionOptions {

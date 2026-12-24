@@ -12,13 +12,23 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@dnd-kit/core": "6.3.1",
+    "@dnd-kit/utilities": "3.2.2",
+    "@hookform/resolvers": "7.0.22",
     "@learnchemix/api-contracts": "workspace:*",
     "@learnchemix/shared-validation": "workspace:*",
     "@learnchemix/ui": "workspace:*",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.1",
     "lucide-react": "1.94.0",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.93.0",
+    "react-markdown": "10.1.0",
+    "recharts": "^3.11.3",
+    "remark-gfm": "4.0.1",
+    "socket.io-client": "^4.8.4"
   },
   "optionalDependencies": {
     "@next/swc-wasm-nodejs": "16.5.3"

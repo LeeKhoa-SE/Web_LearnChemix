@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("trang chủ hiển thị sạch, kết nối API thành công và không tràn ngang", async ({
+test("trang chủ W00 hiển thị sạch, tải lộ trình thật, kết nối API thành công và không tràn ngang", async ({
   page,
 }, testInfo) => {
   const consoleErrors: string[] = [];
@@ -24,16 +24,18 @@ test("trang chủ hiển thị sạch, kết nối API thành công và không t
   await page.goto("/", { waitUntil: "networkidle" });
 
   await expect(
-    page.getByRole("heading", { name: /Nền tảng học Hóa học/i }),
+    page.getByRole("heading", { name: /Khám phá Hóa học/i }),
   ).toBeVisible();
-  await expect(page.getByText("LearnChemix", { exact: true })).toBeVisible();
-  await expect(page.getByText("Đang hoạt động")).toBeVisible();
-  await expect(page.getByText("learnchemix-api")).toBeVisible();
-  await expect(page.getByText("Asia/Ho_Chi_Minh")).toBeVisible();
+  await expect(page.getByText("LearnChemix").first()).toBeVisible();
+  await expect(
+    page.getByText(/Trạng thái hệ thống: Đang hoạt động/i),
+  ).toBeVisible();
+  await expect(page.getByText(/Asia\/Ho_Chi_Minh/i)).toBeVisible();
+  await expect(page.locator("[data-ad-slot]")).toHaveCount(0);
 
-  const primaryButton = page.getByRole("button", { name: "Sẵn sàng GĐ1" });
-  await expect(primaryButton).toBeVisible();
-  const box = await primaryButton.boundingBox();
+  const primaryCta = page.getByRole("link", { name: /Bắt đầu học miễn phí/i });
+  await expect(primaryCta).toBeVisible();
+  const box = await primaryCta.boundingBox();
   expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
 
   const overflow = await page.evaluate(
